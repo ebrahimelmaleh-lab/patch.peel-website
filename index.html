@@ -85,13 +85,6 @@ nav.dock span{display:block;font-size:22px;line-height:1.2}
 <header class="top"><div class="wrap"><div class="brand" dir="ltr">patch.peel</div><button class="ibtn" id="cartTop" type="button" aria-label="السلة">🛍️<span class="badge" id="cnt1">0</span></button></div></header>
 <main class="wrap">
   <div class="hero">
-    <div class="wall" aria-hidden="true">
-      <div class="frame"><img class="art artwork" src="assets/artwork-21.jpeg" alt=""></div>
-      <div class="frame wh"><img class="art artwork" src="assets/artwork-23.jpeg" alt=""></div>
-      <div class="frame"><img class="art artwork" src="assets/artwork-24.jpeg" alt=""></div>
-      <div class="frame nof"><img class="art artwork" src="assets/artwork-30.jpeg" alt=""></div>
-      <div class="frame"><img class="art artwork" src="assets/artwork-40.jpeg" alt=""></div>
-    </div>
     <h1>خلّي حيطتك تحكي عنك</h1>
     <p class="sub">براويز وبوسترات جاهزة، أو ابعتلنا صورتك ونحولها لبرواز ديكور بالمقاس اللي تحبه.</p>
     <div class="acts"><button class="btn" type="button" data-go="shop">تصفح المعرض</button><button class="btn ghost" type="button" data-go="design">صمم بروازك</button></div>
@@ -141,42 +134,11 @@ nav.dock span{display:block;font-size:22px;line-height:1.2}
 "use strict";
 const PHONE="201035149995";
 const CATEGORIES=[["كرة قدم","⚽"],["سيارات","🏎️"],["موسيقى","🎧"],["تجريدي","🔺"],["بنات","🎀"],["أنمي","🗡️"]];
-const PRODUCTS=[
-  {n:"رونالدو 1",c:0,t:"⚽",g:"linear-gradient(145deg,#185dad,#111b37)"},
-  {n:"رونالدو – أولد ترافورد",c:0,t:"⚽",g:"linear-gradient(145deg,#cf293d,#541520)"},
-  {n:"ميسي GOAT رسم",c:0,t:"⚽",g:"linear-gradient(145deg,#79a8c9,#233b5b)"},
-  {n:"يامال – كارت 2026",c:0,t:"⚽",g:"linear-gradient(145deg,#b92d38,#141827)"},
-  {n:"الأهلي – Champion",c:0,t:"⚽",g:"linear-gradient(145deg,#d52d38,#4f1020)"},
-  {n:"بيلينغهام – ريال مدريد",c:0,t:"⚽",g:"linear-gradient(145deg,#d7c7a6,#463e3a)"},
-  {n:"أسطوانات فورمولا 1",c:1,t:"🏎️",g:"linear-gradient(145deg,#ff5a36,#7a1d0c)"},
-  {n:"بورشه 911 أبيض",c:1,t:"🏎️",g:"linear-gradient(145deg,#d9e3eb,#425263)"},
-  {n:"BMW M8",c:1,t:"🏎️",g:"linear-gradient(145deg,#376c9c,#101b2c)"},
-  {n:"موستنج بوليت 50",c:1,t:"🏎️",g:"linear-gradient(145deg,#c59d4e,#30200e)"},
-  {n:"فيراري F40",c:1,t:"🏎️",g:"linear-gradient(145deg,#d3272f,#461016)"},
-  {n:"سباق الفجر",c:1,t:"🏎️",g:"linear-gradient(160deg,#ff5a36,#7a1d0c)"},
-  {n:"ألبوم الصيف",c:2,t:"🎧",g:"linear-gradient(160deg,#e9c46a,#8a5a12)"},
-  {n:"أديل – المطربة",c:2,t:"🎤",g:"linear-gradient(145deg,#ce9b71,#42272d)"},
-  {n:"مروان موسى",c:2,t:"🎧",g:"linear-gradient(145deg,#4a394a,#14131b)"},
-  {n:"White Mustang – Lana Del Rey",c:2,t:"🎵",g:"linear-gradient(145deg,#cbbeb5,#3d373e)"},
-  {n:"Cairokee – Roma",c:2,t:"🎸",g:"linear-gradient(145deg,#d6a64c,#3a261c)"},
-  {n:"خطوط هادئة",c:3,t:"🔺",g:"linear-gradient(160deg,#4a6fa5,#c9d6ea)"},
-  {n:"Rome – الكولوسيوم",c:3,t:"🏛️",g:"linear-gradient(145deg,#d4bd9b,#60442e)"},
-  {n:"The Godfather",c:3,t:"🎬",g:"linear-gradient(145deg,#75665a,#171616)"},
-  {n:"I Need Some Space",c:3,t:"🌙",g:"linear-gradient(145deg,#162d69,#111422)"},
-  {n:"In My Happy Girl Era",c:4,t:"🎀",g:"linear-gradient(145deg,#f1a9c5,#773f77)"},
-  {n:"You Got This",c:4,t:"🌸",g:"linear-gradient(145deg,#dfa4be,#65466d)"},
-  {n:"دائرة صفراء",c:4,t:"☀️",g:"linear-gradient(145deg,#f2c94c,#ed8750)"},
-  {n:"لوفي – Gear 5",c:5,t:"🗡️",g:"linear-gradient(145deg,#e1dbba,#775b3c)"},
-  {n:"إيتاچي – الغربان",c:5,t:"🐦‍⬛",g:"linear-gradient(145deg,#382d38,#0e1018)"},
-  {n:"فريق ناروتو",c:5,t:"🍥",g:"linear-gradient(145deg,#ee8b3c,#492846)"},
-  {n:"Satoru Gojo – Sorcerer",c:5,t:"✨",g:"linear-gradient(145deg,#86bbd5,#292452)"}
-];
-const UPLOADED_ARTWORKS=[
-  ...Array.from({length:22},(_,index)=>({n:`تصميم كرة قدم ${String(index+5).padStart(2,"0")}`,c:0,image:`assets/artwork-${String(index+5).padStart(2,"0")}.jpeg`})),
-  ...Array.from({length:27},(_,index)=>({n:`تصميم سيارة ${String(index+27).padStart(2,"0")}`,c:1,image:`assets/artwork-${String(index+27).padStart(2,"0")}.jpeg`})),
-  ...Array.from({length:8},(_,index)=>({n:`تصميم موسيقي ${String(index+1).padStart(2,"0")}`,c:2,image:`assets/artwork-${String(index+54).padStart(2,"0")}.jpeg`}))
-];
-PRODUCTS.push(...UPLOADED_ARTWORKS);
+const PRODUCTS=Array.from({length:29},(_,index)=>{
+  const number=String(index+1).padStart(2,"0");
+  if(index===0)return {n:"بوستر Arctic Monkeys",c:2,image:"assets/music-01.jpeg"};
+  return {n:`تصميم سيارة ${number}`,c:1,image:`assets/car-${number}.jpeg`};
+});
 const SIZES=[["10×20",120],["20×30",220],["30×40",280]];
 const TYPES=[["برواز أسود","black"],["برواز أبيض","white"],["بوستر بدون برواز","poster"]];
 const cart=[];
@@ -212,6 +174,10 @@ function renderProducts(){
   const grid=$("grid");grid.replaceChildren();
   const products=PRODUCTS.filter(product=>activeCategory===-1||product.c===activeCategory);
   $("shopT").textContent=activeCategory===-1?"كل التصميمات":CATEGORIES[activeCategory][0];
+  if(products.length===0){
+    const empty=document.createElement("p");empty.className="lead";empty.textContent="التصميمات الجديدة هتظهر هنا قريبًا.";
+    grid.append(empty);return;
+  }
   products.forEach((product)=>{
     const card=document.createElement("article");card.className="item";
     const tile=document.createElement("div");tile.className="tile";
