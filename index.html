@@ -172,6 +172,7 @@ const PRODUCTS=[
   {n:"Satoru Gojo – Sorcerer",c:5,t:"✨",g:"linear-gradient(145deg,#86bbd5,#292452)"}
 ];
 const UPLOADED_ARTWORKS=[
+  ...Array.from({length:20},(_,index)=>({n:`تصميم موسيقي ${String(index+1).padStart(2,"0")}`,c:2,image:`assets/artwork-${String(index+42).padStart(2,"0")}.jpeg`})),
   ...Array.from({length:20},(_,index)=>({n:`تصميم أنمي ${String(index+1).padStart(2,"0")}`,c:5,image:`assets/artwork-${String(index+1).padStart(2,"0")}.jpeg`})),
   {n:"تصميم أنمي 41",c:5,image:"assets/artwork-41.jpeg"},
   {n:"مرسيدس W111 – Heckflosse",c:1,image:"assets/artwork-21.jpeg"},
