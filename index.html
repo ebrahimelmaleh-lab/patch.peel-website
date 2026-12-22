@@ -134,7 +134,7 @@ nav.dock span{display:block;font-size:22px;line-height:1.2}
 "use strict";
 const PHONE="201035149995";
 const CATEGORIES=[["كرة قدم","⚽"],["سيارات","🏎️"],["موسيقى","🎧"],["تجريدي","🔺"],["بنات","🎀"],["أنمي","🗡️"]];
-const PRODUCTS=Array.from({length:29},(_,index)=>{
+const PRODUCTS=Array.from({length:40},(_,index)=>{
   const number=String(index+1).padStart(2,"0");
   if(index===0)return {n:"بوستر Arctic Monkeys",c:2,image:"assets/music-01.jpeg"};
   return {n:`تصميم سيارة ${number}`,c:1,image:`assets/car-${number}.jpeg`};
