@@ -39,9 +39,6 @@ header.top .wrap{display:flex;align-items:center;justify-content:space-between;h
 .sub{color:var(--muted);margin:0 0 16px;max-width:34em}
 .acts{display:flex;gap:10px;flex-wrap:wrap}
 section{padding:26px 0}h2{font-size:28px}.lead{color:var(--muted);margin:2px 0 16px}
-.cats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-.cat{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px;text-align:start;cursor:pointer;color:var(--ink);font:inherit}
-.cat[aria-pressed="true"]{border:2px solid var(--accent)}.cat b{display:block;font-size:19px}.cat small{color:var(--muted)}.cat span{font-size:30px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:16px}
 .item .tile{background:var(--wall);border-radius:14px;padding:18px 22px;position:relative}
 .item .frame{margin:0 auto;max-width:160px}.item .art{font-size:42px}
@@ -111,7 +108,6 @@ nav.dock span{display:block;font-size:22px;line-height:1.2}
       </div>
     </div>
   </section>
-  <section><h2>تسوّق حسب الفئة</h2><p class="lead">اضغط على فئة تفلتر التصميمات.</p><div class="cats" id="cats"></div></section>
   <section id="shop"><h2 id="shopT">كل التصميمات</h2><p class="lead">اختار النوع (برواز أسود أو برواز أبيض أو بوستر بدون برواز) والمقاس واضغط «أضف». مقاس 10×20 مناسب للمكتب.</p><div class="grid" id="grid"></div></section>
   <section><h2>أسئلة شائعة</h2>
     <details open><summary>هل عندكم تصميمات مخصصة؟</summary><p>أيوه، ارفع صورتك أو ابعتلنا فكرتك على واتساب وهنحولها لبرواز.</p></details>
@@ -140,16 +136,25 @@ nav.dock span{display:block;font-size:22px;line-height:1.2}
 <script>
 "use strict";
 const PHONE="201035149995";
-const CATEGORIES=[["كرة قدم","⚽"],["سيارات","🏎️"],["موسيقى","🎧"],["تجريدي","🔺"],["بنات","🎀"],["أنمي","🗡️"]];
-const PRODUCTS=Array.from({length:40},(_,index)=>{
-  const number=String(index+1).padStart(2,"0");
-  if(index===0)return {n:"بوستر Arctic Monkeys",c:2,image:"assets/music-01.jpeg"};
-  return {n:`تصميم سيارة ${number}`,c:1,image:`assets/car-${number}.jpeg`};
-});
+const PRODUCTS=[
+  {n:"إسكندر — بوستر أسود",image:"assets/eskanadar-live.jpeg"},
+  {n:"إسكندر — عند ماكينة المشروبات",image:"assets/eskanadar-vending.jpeg"},
+  {n:"بوستر الجمل",image:"assets/camel-poster.jpeg"},
+  {n:"بوستر عفوي",image:"assets/3afawy-poster.jpeg"},
+  {n:"إسكندر — الذكريات",image:"assets/eskanadar-memories.jpeg"},
+  {n:"Mousv — أبيض وأسود",image:"assets/mousv-poster.jpeg"},
+  {n:"Muhab — كولاج",image:"assets/muhab-collage.jpeg"},
+  {n:"I Want You Forever",image:"assets/love-at-first-sight.jpeg"},
+  {n:"Intifada — Album",image:"assets/intifada-album.jpeg"},
+  ...Array.from({length:40},(_,index)=>{
+    const number=String(index+1).padStart(2,"0");
+    if(index===0)return {n:"بوستر Arctic Monkeys",image:"assets/music-01.jpeg"};
+    return {n:`تصميم سيارة ${number}`,image:`assets/car-${number}.jpeg`};
+  }),
+];
 const SIZES=[["10×20",120],["20×30",220],["30×40",280]];
 const TYPES=[["برواز أسود","black"],["برواز أبيض","white"],["بوستر بدون برواز","poster"]];
 const cart=[];
-let activeCategory=-1;
 let previewUrl="";
 let designerType=0;
 let designerSize=0;
@@ -158,34 +163,9 @@ const money=value=>`${value} جنيه`;
 const productPrice=(type,size)=>type===2?[15,20,30][size]:SIZES[size][1];
 const typeClass=type=>type===1?"wh":type===2?"nof":"";
 
-function renderCategories(){
-  $("cats").replaceChildren();
-  const all=document.createElement("button");
-  all.type="button";all.className="cat";all.setAttribute("aria-pressed",String(activeCategory===-1));
-  all.innerHTML="<span>✨</span><b>كل الفئات</b><small>عرض كل التصميمات</small>";
-  all.addEventListener("click",()=>{activeCategory=-1;renderCategories();renderProducts();});
-  $("cats").append(all);
-  CATEGORIES.forEach(([name,icon],index)=>{
-    const button=document.createElement("button");
-    button.type="button";button.className="cat";button.setAttribute("aria-pressed",String(activeCategory===index));
-    const emoji=document.createElement("span");emoji.textContent=icon;
-    const title=document.createElement("b");title.textContent=name;
-    const hint=document.createElement("small");hint.textContent="اضغط لعرض التصميمات";
-    button.append(emoji,title,hint);
-    button.addEventListener("click",()=>{activeCategory=index;renderCategories();renderProducts();});
-    $("cats").append(button);
-  });
-}
-
 function renderProducts(){
   const grid=$("grid");grid.replaceChildren();
-  const products=PRODUCTS.filter(product=>activeCategory===-1||product.c===activeCategory);
-  $("shopT").textContent=activeCategory===-1?"كل التصميمات":CATEGORIES[activeCategory][0];
-  if(products.length===0){
-    const empty=document.createElement("p");empty.className="lead";empty.textContent="التصميمات الجديدة هتظهر هنا قريبًا.";
-    grid.append(empty);return;
-  }
-  products.forEach((product)=>{
+  PRODUCTS.forEach((product)=>{
     const card=document.createElement("article");card.className="item";
     const tile=document.createElement("div");tile.className="tile";
     const frame=document.createElement("div");frame.className="frame";
@@ -287,7 +267,7 @@ function closeCart(){
 }
 
 document.querySelectorAll("[data-go]").forEach(button=>button.addEventListener("click",()=>$(button.dataset.go).scrollIntoView({behavior:"smooth"})));
-renderCategories();renderProducts();renderDesigner();renderCart();
+renderProducts();renderDesigner();renderCart();
 $("dAdd").addEventListener("click",()=>{
   const filename=$("file").files[0]?.name;
   addToCart({name:filename?`برواز بصورة مخصصة (${filename})`:"برواز بصورة مخصصة",type:designerType,size:designerSize,price:productPrice(designerType,designerSize),quantity:1,custom:true});
