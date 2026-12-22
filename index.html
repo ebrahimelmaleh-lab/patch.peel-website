@@ -140,7 +140,7 @@ nav.dock span{display:block;font-size:22px;line-height:1.2}
 <script>
 "use strict";
 const PHONE="201035149995";
-const CATEGORIES=[["كرة قدم","⚽"],["سيارات","🏎️"],["موسيقى","🎧"],["تجريدي","🔺"],["بنات","🎀"],["أنمي","🗡️"],["تصميمات مضافة","🆕"]];
+const CATEGORIES=[["كرة قدم","⚽"],["سيارات","🏎️"],["موسيقى","🎧"],["تجريدي","🔺"],["بنات","🎀"],["أنمي","🗡️"]];
 const PRODUCTS=[
   {n:"رونالدو 1",c:0,t:"⚽",g:"linear-gradient(145deg,#185dad,#111b37)"},
   {n:"رونالدو – أولد ترافورد",c:0,t:"⚽",g:"linear-gradient(145deg,#cf293d,#541520)"},
@@ -172,7 +172,8 @@ const PRODUCTS=[
   {n:"Satoru Gojo – Sorcerer",c:5,t:"✨",g:"linear-gradient(145deg,#86bbd5,#292452)"}
 ];
 const UPLOADED_ARTWORKS=[
-  ...Array.from({length:20},(_,index)=>({n:`تصميم مضاف ${String(index+1).padStart(2,"0")}`,c:6,image:`assets/artwork-${String(index+1).padStart(2,"0")}.jpeg`})),
+  ...Array.from({length:20},(_,index)=>({n:`تصميم أنمي ${String(index+1).padStart(2,"0")}`,c:5,image:`assets/artwork-${String(index+1).padStart(2,"0")}.jpeg`})),
+  {n:"تصميم أنمي 41",c:5,image:"assets/artwork-41.jpeg"},
   {n:"مرسيدس W111 – Heckflosse",c:1,image:"assets/artwork-21.jpeg"},
   {n:"BMW M3 E30 – 1989",c:1,image:"assets/artwork-22.jpeg"},
   {n:"BMW M4 Competition – أسود",c:1,image:"assets/artwork-23.jpeg"},
